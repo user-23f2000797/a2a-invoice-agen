@@ -1,0 +1,22 @@
+# Fly.io deploy config. Create the app first with `fly launch --no-deploy`
+# (which will offer to generate this file — you can replace it with this one),
+# then create the volume and deploy as described in README.md.
+
+app = "a2a-invoice-agent"      # change to whatever name you registered
+primary_region = "sin"          # pick the region closest to the grader/you
+
+[build]
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = false    # keep the task store alive across requests
+  auto_start_machines = true
+  min_machines_running = 1
+
+[mounts]
+  source = "a2a_data"
+  destination = "/data"
+
+[env]
+  A2A_DB_PATH = "/data/a2a.db"

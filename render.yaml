@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: a2a-invoice-agent
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: A2A_BASE_URL
+        sync: false
+      - key: A2A_DB_PATH
+        value: /data/a2a.db
+    disk:
+      name: a2a-data
+      mountPath: /data
+      sizeGB: 1
